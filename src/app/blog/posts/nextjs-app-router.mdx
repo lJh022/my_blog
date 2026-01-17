@@ -1,0 +1,69 @@
+---
+title: "Understanding Next.js App Router"
+date: "2026-01-16"
+description: "Learn how Next.js 13+ App Router works and why it's a game changer"
+---
+
+Next.js 13 introduced the **App Router**, a completely new way to build apps with file-system based routing. Let's break down what makes it special.
+
+## Key Concepts
+
+### File-based Routing
+
+Your file structure determines your routes:
+
+```
+app/
+├── page.tsx           → /
+├── about/
+│   └── page.tsx       → /about
+└── blog/
+    ├── page.tsx       → /blog
+    └── [slug]/
+        └── page.tsx   → /blog/:slug
+```
+
+### Server Components
+
+By default, all components in the App Router are **Server Components**. This means:
+
+- They render on the server
+- They can directly access databases and APIs
+- They don't send JavaScript to the browser
+- Better performance and security
+
+> **Tip:** Only mark components as Client Components (`"use client"`) when you need interactivity (state, event handlers).
+
+## Static vs Dynamic
+
+The App Router supports both **static generation** and **server-side rendering**:
+
+- **Static** - Pre-rendered at build time (fastest)
+- **Dynamic** - Rendered on each request (real-time data)
+
+### Data Fetching
+
+Use `async` functions to fetch data:
+
+```tsx
+async function getData() {
+  const res = await fetch('https://api.example.com/data');
+  return res.json();
+}
+
+export default async function Page() {
+  const data = await getData();
+  return <div>{data.message}</div>;
+}
+```
+
+## Summary
+
+The App Router gives you:
+- 🚀 Better performance with Server Components
+- 📁 Simple file-based routing
+- 🔄 Built-in data fetching
+- 📦 Smaller bundle sizes
+- 🔒 Better security by default
+
+Ready to dive deeper? Check out the [Next.js documentation](https://nextjs.org/docs/app)!
